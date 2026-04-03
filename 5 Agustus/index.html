@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Konversi Berat</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h2>Konversi Satuan Berat</h2>
+        <p class="sub">By Darren ~ Leo</p>
+
+        <label>Masukkan Angka</label>
+        <input type="number" id="ang1" placeholder="Contoh: 10">
+
+        <div class="select-group">
+            <div>
+                <label>Dari</label>
+                <select id="awal">
+                    <option value="kg">Kilogram</option>
+                    <option value="hg">Hektogram</option>
+                    <option value="dk">Dekagram</option>
+                    <option value="g">Gram</option>
+                    <option value="dg">Decigram</option>
+                    <option value="cg">Centigram</option>
+                    <option value="mg">Milligram</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Ke</label>
+                <select id="tujuan">
+                    <option value="kg">Kilogram</option>
+                    <option value="hg">Hektogram</option>
+                    <option value="dk">Dekagram</option>
+                    <option value="g">Gram</option>
+                    <option value="dg">Decigram</option>
+                    <option value="cg">Centigram</option>
+                    <option value="mg">Milligram</option>
+                </select>
+            </div>
+        </div>
+
+        <button onclick="hitung()">Hitung</button>
+
+        <div class="hasil-box">
+            <p>Hasil Konversi</p>
+            <h1 id="hasil">-</h1>
+        </div>
+    </div>
+</div>
+
+<script>
+function hitung(){
+    let angka = parseFloat(document.getElementById("ang1").value);
+    let awal = document.getElementById("awal").value;
+    let tujuan = document.getElementById("tujuan").value;
+
+    if(isNaN(angka)){
+        document.getElementById("hasil").innerText = "Input salah";
+        return;
+    }
+
+    const satuan = {
+        kg: 1,
+        hg: 0.1,
+        dk: 0.01,
+        g: 0.001,
+        dg: 0.0001,
+        cg: 0.00001,
+        mg: 0.000001
+    };
+
+    let hasil = angka * (satuan[awal] / satuan[tujuan]);
+    document.getElementById("hasil").innerText = hasil;
+}
+</script>
+
+</body>
+</html>

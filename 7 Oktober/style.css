@@ -1,0 +1,73 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg, black, darkgrey);
+    color:white;
+    padding:30px;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.container{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap:20px;
+}
+
+.box{
+    height:150px;
+    border-radius:15px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    font-weight:bold;
+    box-shadow:0 10px 25px rgba(0,0,0,.4);
+    opacity:0;
+    transform: scale(0.5);
+    transition:all .6s ease;
+}
+
+.box.show{
+    opacity:1;
+    transform: scale(1);
+}
+
+.box:hover{
+    transform: scale(1.05);
+    box-shadow:0 15px 40px rgba(0,0,0,.6);
+    cursor:pointer;
+}
+/*bawah ini ai dengan prompt cara menaruh warna tapi mengehmat baris dan cepet ai blackbox ai*/
+.biru{background:blue;}
+.merah{background:red;}
+.putih{background:white;color:black;}
+.hitam{background:black;}
+.hijau{background:green;}
+.ungu{background:purple;}
+.kuning{background:yellow;color:black;}
+.abu{background:gray;}
+.oranye{background:orange;}
+.tosca{background:teal;}
+.cream{background:coral;}
+.birumuda{background:lightblue;color:black;}
+.coklat{background:chocolate;}
+.aqua{background:aqua;color:black;}
+.khaki{background:khaki;color:black;} 
+
+@media(max-width:600px){
+    h1{
+        font-size:22px;
+    }
+    .box{
+        font-size:22px;
+    }
+}

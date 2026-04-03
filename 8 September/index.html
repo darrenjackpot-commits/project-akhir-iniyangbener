@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Antrian RS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Rumah Sakit Indonesia Raya</h1>
+    <p>Sistem Antrian Digital</p>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2>Counter D</h2>
+        <div class="display" id="displayD">D0</div>
+        <div class="controls">
+            <button class="minus" onclick="kurang()">−</button>
+            <button class="reset" onclick="reset()">Reset</button>
+            <button class="plus" onclick="tambah()">+</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Counter A</h2>
+        <div class="display" id="displayA">A0</div>
+        <div class="controls">
+            <button class="minus" onclick="kurangA()">−</button>
+            <button class="reset" onclick="resetA()">Reset</button>
+            <button class="plus" onclick="tambahA()">+</button>
+        </div>
+    </div>
+</div>
+
+<script>
+let d = 0;
+let a = 0;
+
+function update(){
+    document.getElementById("displayD").innerText = "D" + d;
+    document.getElementById("displayA").innerText = "A" + a;
+}
+
+function tambah(){ d++; update(); }
+function kurang(){ if(d > 0) d--; update(); }
+function reset(){ d = 0; update(); }
+
+function tambahA(){ a++; update(); }
+function kurangA(){ if(a > 0) a--; update(); }
+function resetA(){ a = 0; update(); }
+</script>
+
+</body>
+</html>

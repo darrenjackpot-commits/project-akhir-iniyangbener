@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drawing App</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.app{
+    width:95%;
+    height:90vh;
+    display:flex;
+    gap:20px;
+}
+
+.tools{
+    width:90px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius:25px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:15px 0;
+    gap:15px;
+    box-shadow:0 20px 40px rgba(0,0,0,.4);
+}
+
+.tools button{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    border:none;
+    font-size:22px;
+    cursor:pointer;
+    background:white;
+    transition:.3s;
+}
+
+.tools button:hover{
+    background:black;
+    color:white;
+}
+
+.size{
+    color:white;
+    font-weight:bold;
+}
+
+.tools input[type="color"]{
+    width:55px;
+    height:55px;
+    border:none;
+    background:none;
+    cursor:pointer;
+}
+
+.canvas-box{
+    flex:1;
+    background: black;
+    border-radius:25px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 20px 40px rgba(0,0,0,.5);
+}
+
+canvas{
+    background:white;
+    border-radius:15px;
+}
+
+@media(max-width:768px){
+    .app{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .tools{
+        width:95%;
+        flex-direction:row;
+        justify-content:center;
+        height:90px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+    <div class="tools">
+        <button id="increase">+</button>
+        <span class="size" id="size">10</span>
+        <button id="decrease">-</button>
+        <input type="color" id="color">
+        <button id="clear">✕</button>
+    </div>
+
+    <div class="canvas-box">
+        <canvas id="canvas" width="1000" height="550"></canvas>
+    </div>
+</div>
+
+<script>
+const canvas = document.getElementById("canvas");
+const increaseBtn = document.getElementById("increase");
+const decreaseBtn = document.getElementById("decrease");
+const sizeEl = document.getElementById("size");
+const colorEl = document.getElementById("color");
+const clearEl = document.getElementById("clear");
+
+const ctx = canvas.getContext("2d");
+
+let size = 10;
+let isPressed = false;
+let color = "black";
+let x, y;
+
+canvas.addEventListener("mousedown", e => {
+    isPressed = true;
+    x = e.offsetX;
+    y = e.offsetY;
+});
+
+document.addEventListener("mouseup", () => {
+    isPressed = false;
+    x = y = undefined;
+});
+
+canvas.addEventListener("mousemove", e => {
+    if(!isPressed) return;
+
+    const x2 = e.offsetX;
+    const y2 = e.offsetY;
+
+    drawCircle(x2, y2);
+    drawLine(x, y, x2, y2);
+
+    x = x2;
+    y = y2;
+});
+
+function drawCircle(x, y){
+    ctx.beginPath();
+    ctx.arc(x, y, size, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+}
+
+function drawLine(x1, y1, x2, y2){
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = size * 2;
+    ctx.stroke();
+}
+
+function updateSize(){
+    sizeEl.innerText = size;
+}
+
+increaseBtn.addEventListener("click", () => {
+    size += 5;
+    if(size > 30) size = 30;
+    updateSize();
+});
+
+decreaseBtn.addEventListener("click", () => {
+    size -= 5;
+    if(size < 5) size = 5;
+    updateSize();
+});
+
+colorEl.addEventListener("change", e => color = e.target.value);
+clearEl.addEventListener("click", () =>
+    ctx.clearRect(0, 0, canvas.width, canvas.height)
+);
+</script>
+
+</body>
+</html>

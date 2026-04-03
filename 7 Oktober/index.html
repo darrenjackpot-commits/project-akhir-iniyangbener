@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top Warna Favorit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>🎨 Top Warna Yang Paling Disukai</h1>
+
+<div class="container">
+    <div class="box biru">Biru</div>
+    <div class="box merah">Merah</div>
+    <div class="box putih">Putih</div>
+    <div class="box hitam">Hitam</div>
+    <div class="box hijau">Hijau</div>
+    <div class="box ungu">Ungu</div>
+    <div class="box kuning">Kuning</div>
+    <div class="box abu">Abu-abu</div>
+    <div class="box oranye">Oranye</div>
+    <div class="box tosca">Hijau Tosca</div>
+    <div class="box cream">Cream</div>
+    <div class="box birumuda">Biru Muda</div>
+    <div class="box coklat">Coklat</div>
+    <div class="box aqua">Aqua</div>
+    <div class="box khaki">Khaki</div>
+</div>
+
+<script>
+const boxes = document.querySelectorAll('.box')
+
+window.addEventListener('scroll', checkBoxes)
+checkBoxes()
+
+function checkBoxes(){
+    const trigger = window.innerHeight * 0.85
+    boxes.forEach(box => {
+        const boxTop = box.getBoundingClientRect().top
+        if(boxTop < trigger){
+            box.classList.add('show')
+        }
+    })
+}
+</script>
+
+</body>
+</html>

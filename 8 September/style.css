@@ -1,0 +1,110 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg, white, whitesmoke);
+    min-height:100vh;
+}
+
+header{
+    height:20vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background: rgb(5, 154, 154);
+    color:white;
+    text-align:center;
+}
+
+header p{
+    opacity:.9;
+}
+
+.container{
+    height:80vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:40px;
+    padding:20px;
+}
+
+.card{
+    width:360px;
+    background:white;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,.2);
+    padding:20px;
+    text-align:center;
+}
+
+.card h2{
+    margin-bottom:15px;
+    color: blue;
+}
+
+.display{
+    height:160px;
+    background:black;
+    color: cyan;
+    font-size:72px;
+    font-weight:bold;
+    border-radius:15px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-bottom:20px;
+    letter-spacing:5px;
+}
+
+.controls{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.controls button{
+    flex:1;
+    height:50px;
+    border:none;
+    border-radius:10px;
+    font-size:20px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.plus{
+    background: lightgreen;
+    color:white;
+}
+
+.minus{
+    background: red;
+    color:white;
+}
+
+.reset{
+    background: black;
+    color:white;
+}
+
+.controls button:hover{
+    opacity:.85;
+    transform:translateY(-2px);
+}
+
+@media(max-width:768px){
+    .container{
+        flex-direction:column;
+        height:auto;
+    }
+
+    .card{
+        width:90%;
+    }
+}

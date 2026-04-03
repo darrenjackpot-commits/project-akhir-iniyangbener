@@ -1,0 +1,140 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    background:#111;
+    color:white;
+}
+
+.nav{
+    height:10vh;
+    background:black;
+    display:flex;
+    align-items:center;
+    padding:0 40px;
+    border-bottom:2px solid yellow;
+}
+.bungkus-kiri{
+    display:flex;
+    gap:30px;
+    align-items:center;
+}
+.bungkus-kiri h2{
+    font-weight:400;
+    cursor:pointer;
+}
+.bungkus-kiri h2:hover{
+    color:white;
+}
+
+.bungkus-elemen{
+    display:flex;
+    padding:20px;
+    gap:20px;
+}
+
+.kiri2{
+    width:25%;
+    background:#1a1a1a;
+    border-radius:15px;
+    padding:15px;
+}
+.kotak-film img{
+    width:100%;
+    height:360px;
+    object-fit:cover;
+    border-radius:10px;
+}
+.bawah-film{
+    margin-top:10px;
+    display:flex;
+    justify-content:space-around;
+}
+.bawah-film p{
+    padding:5px 10px;
+    cursor:pointer;
+}
+
+.tengah{
+    width:45%;
+}
+.tengah2{
+    background:#1a1a1a;
+    border-radius:15px;
+    padding:20px;
+    height:100%;
+}
+.judul{
+    text-align:center;
+    margin-bottom:15px;
+}
+.bawah-judul{
+    display:flex;
+    justify-content:space-around;
+    margin-bottom:20px;
+}
+.tonton,.download{
+    background:yellow;
+    color:black;
+    padding:10px 30px;
+    border-radius:20px;
+    cursor:pointer;
+}
+.tonton:hover,.download:hover{
+    background:white;
+}
+.sinopsis{
+    margin-top:10px;
+}
+.kotak-sinopsis{
+    background:#111;
+    border-radius:10px;
+    padding:15px;
+    max-height:300px;
+    overflow-y:auto;
+}
+
+.kanan{
+    width:30%;
+}
+.kotak-tiket{
+    background:#1a1a1a;
+    border-radius:15px;
+    padding:20px;
+}
+select,input{
+    width:100%;
+    padding:8px;
+    border-radius:5px;
+    border:none;
+}
+.lw button{
+    width:100%;
+    padding:10px;
+    background:yellow;
+    border:none;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+}
+.lw button:hover{
+    background:white;
+}
+.lwa{
+    margin-top:10px;
+    text-align:center;
+    font-size:18px;
+}
+
+@media(max-width:768px){
+    .bungkus-elemen{
+        flex-direction:column;
+    }
+    .kiri2,.tengah,.kanan{
+        width:100%;
+    }
+}

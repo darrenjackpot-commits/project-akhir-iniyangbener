@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>Temperature Converter</h1>
+
+        <label>Masukkan Suhu</label>
+        <input type="number" id="inputSuhu" placeholder="Contoh: 25">
+
+        <div class="select-box">
+            <div>
+                <label>Dari</label>
+                <select id="from">
+                    <option value="Cel">Celsius</option>
+                    <option value="Rea">Reamur</option>
+                    <option value="Fah">Fahrenheit</option>
+                    <option value="Kev">Kelvin</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Ke</label>
+                <select id="to">
+                    <option value="Cel">Celsius</option>
+                    <option value="Rea">Reamur</option>
+                    <option value="Fah">Fahrenheit</option>
+                    <option value="Kev">Kelvin</option>
+                </select>
+            </div>
+        </div>
+
+        <button onclick="btn()">Hitung</button>
+
+        <div class="hasil">
+            Hasil: <span id="Hasil">-</span>
+        </div>
+    </div>
+</div>
+
+<script>
+function btn(){
+    const suhu = parseFloat(document.getElementById("inputSuhu").value);
+    const from = document.getElementById("from").value;
+    const to = document.getElementById("to").value;
+
+    if(isNaN(suhu)){
+        document.getElementById("Hasil").innerText = "Input salah";
+        return;
+    }
+
+    let celsius;
+    if(from === "Cel") celsius = suhu;
+    else if(from === "Rea") celsius = suhu * 5/4;
+    else if(from === "Fah") celsius = (suhu - 32) * 5/9;
+    else if(from === "Kev") celsius = suhu - 273.15;
+
+    let hasil;
+    
+    if(to === "Cel") hasil = celsius;
+    else if(to === "Rea") hasil = celsius * 4/5;
+    else if(to === "Fah") hasil = (celsius * 9/5) + 32;
+    else if(to === "Kev") hasil = celsius + 273.15;
+
+    document.getElementById("Hasil").innerText = hasil.toFixed(2);
+}
+</script>
+
+</body>
+</html>

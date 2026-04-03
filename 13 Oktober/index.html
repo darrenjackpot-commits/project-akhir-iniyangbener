@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Up Pulsa</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    background: white;
+}
+
+header{
+    height:70px;
+    background:linear-gradient(135deg, maroon, firebrick);
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 20px;
+}
+
+header h2{
+    font-size:20px;
+}
+
+header p{
+    cursor:pointer;
+}
+
+.container{
+    display:flex;
+    justify-content:center;
+    margin-top:40px;
+}
+
+.card{
+    background:white;
+    width:90%;
+    max-width:500px;
+    border-radius:15px;
+    padding:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+.card label{
+    font-weight:600;
+}
+
+.card input{
+    width:100%;
+    height:45px;
+    margin-top:10px;
+    border-radius:8px;
+    border:1px solid whitesmoke;
+    padding:0 15px;
+    font-size:16px;
+}
+
+.operator{
+    margin-top:15px;
+    font-size:14px;
+}
+
+.operator span{
+    background: maroon;
+    color:white;
+    padding:4px 10px;
+    border-radius:20px;
+    margin-left:5px;
+}
+
+.harga-list{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:12px;
+    margin-top:20px;
+}
+
+.harga-item{
+    padding:15px 10px;
+    text-align:center;
+    border-radius:10px;
+    background: white;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.harga-item:hover{
+    background: maroon;
+    color:white;
+    transform:scale(1.05);
+}
+
+button{
+    width:100%;
+    height:45px;
+    margin-top:25px;
+    border:none;
+    border-radius:10px;
+    background: maroon;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background: maroon;
+}
+
+@media(max-width:500px){
+    .harga-list{
+        grid-template-columns:repeat(2, 1fr);
+    }
+}
+</style>
+</head>
+<body>
+<header>
+    <h2>TOP UP PULSA</h2>
+    <p>Sign Out</p>
+</header>
+
+<div class="container">
+    <div class="card">
+        <label>Nomor HP Tujuan</label>
+        <input type="number" id="phone" placeholder="08xxxxxxxxxx">
+
+        <div class="operator">
+            Operator:
+            <span id="operatorInfo">-</span>
+        </div>
+
+        <div class="harga-list" id="hargaList"></div>
+
+        <button>Bayar Sekarang</button>
+    </div>
+</div>
+=
+    <script>
+        const operatorData = [
+            {
+                name: 'Telkomsel',
+                proFixes: ['0852', '0813', '0821', '0812', '0822'],
+                harga: [5000, 10000, 15000, 25000, 50000, 100000]
+            },
+            {
+                name: 'Indosat',
+                proFixes: ['0855', '0856', '0816', '0815'],
+                harga: [5000, 10000, 15000, 25000, 50000, 100000]
+            },
+            {
+                name: 'Tri',
+                proFixes: ['0897', '0898', '0896', '0895'],
+                harga: [5000, 10000, 15000, 25000, 50000, 100000]
+            },
+        ];
+
+        const phoneInput = document.getElementById('phone');    
+        const operatorInfo = document.getElementById('operatorInfo');
+        const hargaList = document.getElementById('hargaList');
+
+        phoneInput.addEventListener('input', function(){
+            const nomor = phoneInput.value.trim();
+            const prefix = nomor.slice(0, 4);
+
+            let operator = null;
+
+            for (let i = 0; i < operatorData.length; i++){
+                if(operatorData[i].proFixes.includes(prefix)){
+                    operator = operatorData[i];
+                    break;
+                }
+            }
+            
+
+            if(operator){
+                operatorInfo.innerText = operator.name;
+                hargaList.innerHTML = "" + operator.harga.map(h => `<div class="harga-item">Rp ${h.toLocaleString("id-ID")}</div>`).join('')
+            }else{
+                operatorInfo.innerText = ' Tidak Dikenali';
+                hargaList.innerHTML = "";
+            }
+        })
+    </script>
+</body>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Password Generator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    min-height:100vh;/* ai cara agar kotak ketengah tanpa div yang berlapis-lapis*/
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg, blue, purple);
+}
+
+.card{
+    width:380px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px);
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 20px 40px rgba(0,0,0,.3);
+    color:white;
+}
+
+.card h2{
+    text-align:center;
+    margin-bottom:20px;
+    letter-spacing:1px;
+}
+
+.input-box{
+    margin-bottom:15px;
+}
+
+.input-box label{
+    font-size:14px;
+    opacity:.9;
+}
+
+.input-box input[type="number"]{
+    width:100%;
+    margin-top:5px;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+    font-size:16px;
+}
+
+.option{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:10px 0;
+    font-size:14px;
+}
+
+.option input{
+    width:18px;
+    height:18px;
+}
+
+.buttons{
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+}
+
+.buttons button{
+    flex:1;
+    padding:10px;
+    border:none;
+    border-radius:12px;
+    background:#fff;
+    color:#5a4fcf;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.buttons button:hover{
+    background: purple;
+    color:white;
+    transform:translateY(-2px);
+}
+
+.output{
+    margin-top:20px;
+    padding:15px;
+    background: rgba(255,255,255,.2);
+    border-radius:12px;
+    text-align:center;
+    font-size:15px;
+}
+
+@media(max-width:480px){
+    .card{
+        width:90%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Password Generator</h2>
+
+    <div class="input-box">
+        <label>Password Length</label>
+        <input type="number" id="len" value="12" min="6">
+    </div>
+
+    <div class="option">
+        <label>Include Uppercase</label>
+        <input type="checkbox" id="upper" checked>
+    </div>
+
+    <div class="option">
+        <label>Include Number</label>
+        <input type="checkbox" id="nums" checked>
+    </div>
+
+    <div class="option">
+        <label>Include Special Character</label>
+        <input type="checkbox" id="special" checked>
+    </div>
+
+    <div class="buttons">
+        <button onclick="generate()">Generate</button>
+        <button onclick="reset()">Reset</button>
+    </div>
+
+    <div class="output" id="passOut">
+        Your password will appear here
+    </div>
+</div>
+
+<script>
+function genPass(len, upper, nums, special){
+    const lower = "abcdefghijklmnopqrstuvwxyz";
+    const upperChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const numChars = "0123456789";
+    const specialChars = "!@#$%^&*()_+<>?";
+
+    let chars = lower;
+    if(upper) chars += upperChars;
+    if(nums) chars += numChars;
+    if(special) chars += specialChars;
+
+    let pass = "";
+    for(let i=0;i<len;i++){
+        pass += chars[Math.floor(Math.random()*chars.length)];
+    }
+    return pass;
+}
+
+function generate(){
+    const len = +document.getElementById("len").value;
+    const upper = document.getElementById("upper").checked;
+    const nums = document.getElementById("nums").checked;
+    const special = document.getElementById("special").checked;
+
+    document.getElementById("passOut").textContent =
+        genPass(len, upper, nums, special);
+}
+
+function reset(){
+    document.getElementById("len").value = 12;
+    document.getElementById("upper").checked = true;
+    document.getElementById("nums").checked = true;
+    document.getElementById("special").checked = true;
+    document.getElementById("passOut").textContent =
+        "Your password will appear here";
+}
+</script>
+
+</body>
+</html>

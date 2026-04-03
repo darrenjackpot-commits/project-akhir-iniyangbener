@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Darren Leo — Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"> <!--google font untuk website yang olatar belakang nya gelap yang cocok-->
+  <style>
+        * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+ 
+    :root {/*cara memberi warna dengan cepat di css ai claude*/
+      --black: #0a0a0a;
+      --white: #f5f4f0;
+      --purple: #7c6fff;
+      --purple-dark: #5a50d8;
+      --gray: #888;
+      --card-bg: #111;
+      --border: rgba(255,255,255,0.08);
+    }
+ 
+    html { scroll-behavior: smooth; }
+ 
+    body {
+      background: var(--black); /*cara memberi warna dengan cepat di css ai claude (yang menggunakan var (color) itu ai)*/
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif; /* ai gemini font apa yang keren dan cocok untuk dipakai website portofolio*/
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+ 
+    h1, h2, h3, h4 {
+      font-family: 'Syne', sans-serif; /* ai gemini font apa yang keren dan cocok untuk dipakai website portofolio*/
+    }
+ 
+    a { 
+        text-decoration: none;
+        color: inherit; /* cara Warna ikut warna menu, bukan biru di a href gemini ai */
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.from-left  { 
+        transform: translateX(-50px);
+    }
+    .reveal.from-right { 
+        transform: translateX(50px);
+    }
+    .reveal.zoom { 
+        transform: scale(0.9);
+    }
+ 
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+ 
+    /*cara agar elemen elemen nya muncul satu satu*/
+    .stagger .reveal:nth-child(1) { transition-delay: 0s; }
+    .stagger .reveal:nth-child(2) { transition-delay: 0.12s; }
+    .stagger .reveal:nth-child(3) { transition-delay: 0.24s; }
+    .stagger .reveal:nth-child(4) { transition-delay: 0.36s; }
+    .stagger .reveal:nth-child(5) { transition-delay: 0.48s; }
+    .stagger .reveal:nth-child(6) { transition-delay: 0.60s; }
+    
+    nav {
+      position: fixed;/*gpt bikinkan navbar yang keren gpt ai*/
+      top: 0;
+      width: 100%;
+      z-index: 999;
+      padding: 20px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10,10,10,0.7);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid black border;
+    }
+ 
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      color: purple;
+    }
+ 
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+ 
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: gray;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+ 
+    .nav-links a:hover { 
+        color: white; 
+    }
+ 
+    .hamburger {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--white);
+    }
+ 
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      position: fixed;
+      top: 70px;
+      left: 0;
+      width: 100%;
+      background: #111;
+      border-bottom: 1px solid var(--border);
+      z-index: 998;
+    }
+ 
+    .mobile-menu.open { display: flex; }
+ 
+    .mobile-menu a {
+      padding: 16px 30px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gray);
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+ 
+    .mobile-menu a:hover { 
+      color: var(--white); 
+    }
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 60px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+ 
+    /*cara agar nya background glowing gpt ai*/
+    #hero::before {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(124,111,255,0.15) 0%, transparent 70%);
+      top: -100px;
+      right: -100px;
+      pointer-events: none;
+    }
+ 
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(124,111,255,0.15);
+      border: 1px solid rgba(124,111,255,0.3);
+      color: var(--purple);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+ 
+    .hero-name {
+      font-size: clamp(48px, 7vw, 90px); /* cara atur font secara fleksibel gpt ai*/
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -2px;
+      margin-bottom: 20px;
+    }
+ 
+    .hero-name span { 
+      color: var(--purple); 
+    }
+ 
+    .hero-role {
+      font-size: 18px;
+      color: var(--gray);
+      font-weight: 300;
+      margin-bottom: 40px;
+      letter-spacing: 1px;
+    }
+ 
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+ 
+    .btn-primary {
+      background: var(--purple);
+      color: var(--white);
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+ 
+    .btn-primary:hover {
+      background: var(--purple-dark);
+      transform: translateY(-2px);
+    }
+ 
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.3s, transform 0.2s;
+    }
+ 
+    .btn-outline:hover {
+      border-color: var(--purple);
+      transform: translateY(-2px);
+    }
+ 
+    .hero-image {
+      width: 340px;
+      height: 420px;
+      flex-shrink: 0;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+    }
+ 
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+ 
+    /* stats row */
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+ 
+    .stat-number {
+      font-family: 'Syne', sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--purple);
+    }
+ 
+    .stat-label {
+      font-size: 13px;
+      color: var(--gray);
+      margin-top: 4px;
+    }
+
+    section {
+      padding: 100px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+ 
+    .section-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--purple);
+      margin-bottom: 16px;
+    }
+ 
+    .section-title {
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+ 
+    .section-sub {
+      font-size: 16px;
+      color: var(--gray);
+      font-weight: 300;
+      max-width: 500px;
+      line-height: 1.7;
+    }
+ 
+    .section-head {
+      margin-bottom: 60px;
+    }
+    
+    #about-wrap {
+      background: #0f0f0f;
+      padding: 100px 60px;
+    }
+ 
+    .about-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;/*cara agar ada dua kotak bersampingan di css tanpa pengaruhi responsive gpt ai*/
+      gap: 80px;
+      align-items: center;
+    }
+ 
+    .about-img {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+    }
+ 
+    .about-img img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      display: block;
+    }
+ 
+    .about-text p {
+      font-size: 16px;
+      color: #aaa;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+ 
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 32px 0;
+    }
+ 
+    .tag {
+      background: rgba(124,111,255,0.1);
+      border: 1px solid rgba(124,111,255,0.25);
+      color: var(--purple);
+      font-size: 13px;
+      padding: 6px 16px;
+      border-radius: 100px;
+    }
+
+    #tech-wrap {
+      padding: 60px 60px;
+    }
+ 
+    .tech-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+ 
+    .tech-label {
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gray);
+      text-align: center;
+      margin-bottom: 32px;
+    }
+ 
+    .tech-logos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+    }
+ 
+    .tech-logo {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 24px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gray);
+      transition: border-color 0.3s, color 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+ 
+    .tech-logo img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+ 
+    .tech-logo:hover {
+      border-color: var(--purple);
+      color: var(--white);
+    }
+
+    /*cara agar saat mengunakan display elemen dalam tidak kegangu*/
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+ 
+    .service-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 28px;
+      transition: border-color 0.3s, transform 0.3s;
+      cursor: default;
+    }
+ 
+    .service-card:hover {
+      border-color: var(--purple);
+      transform: translateY(-6px);
+    }
+ 
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      background: rgba(124,111,255,0.15);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 24px;
+    }
+ 
+    .service-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+ 
+    .service-card p {
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    .portfolio-filter {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+ 
+    .filter-btn {
+      background: transparent;
+      color: var(--gray);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 8px 20px;
+      font-size: 13px;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+ 
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--purple);
+      color: var(--white);
+      border-color: var(--purple);
+    }
+ 
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);/*cara agar ada tanda panah saat mau diklik dan berfungsi jika di klik*/
+      gap: 24px;
+    }
+ 
+    .portfolio-card { /*cara agar ada tanda panah saat mau diklik dan berfungsi jika di klik*/
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      cursor: pointer;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+ 
+    .portfolio-card:hover { /*cara agar ada tanda panah saat mau diklik dan berfungsi jika di klik*/
+      transform: translateY(-6px);
+      border-color: var(--purple);
+    }
+ 
+    .portfolio-thumb {  /*cara agar ada tanda panah saat mau diklik dan berfungsi jika di klik*/
+      position: relative;
+      overflow: hidden;
+    }
+ 
+    .portfolio-thumb img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+ 
+    .portfolio-card:hover .portfolio-thumb img { 
+      transform: scale(1.06); 
+    }
+
+    .portfolio-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(124,111,255,0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+ 
+    .portfolio-card:hover .portfolio-overlay { 
+      opacity: 1; 
+    }
+ 
+    .overlay-icon {
+      width: 48px;
+      height: 48px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--purple);
+      font-weight: bold;
+    }
+ 
+    .portfolio-info {
+      padding: 20px 22px;
+    }
+ 
+    .portfolio-info h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+ 
+    .portfolio-info span {
+      font-size: 12px;
+      color: var(--purple);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+ 
+    .portfolio-card.tall .portfolio-thumb img { 
+      height: 320px; 
+    }
+
+    #testi-wrap {
+      background: #0f0f0f;
+      padding: 100px 60px;
+      overflow: hidden;
+    }
+ 
+    .testi-inner { 
+      max-width: 1200px; 
+      margin: 0 auto; 
+    }
+ 
+    .testi-track {/* dari 599 sampai 617 guna ai cara agar iamge bergerak tapi saat kita diam di elemen kotak nya dia gak gerak sama sekali*/
+      display: flex;
+      gap: 24px;
+      animation: marquee 25s linear infinite;
+      width: max-content;
+    }
+ 
+    .testi-track:hover { 
+      animation-play-state: paused; 
+    }
+ 
+    @keyframes marquee {
+      from { 
+        transform: translateX(0); 
+      }
+      to   { 
+        transform: translateX(-50%); 
+      }
+    }
+ 
+    .testi-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 30px;
+      width: 320px;
+      flex-shrink: 0;
+    }
+ 
+    .testi-stars {
+      color: #f5c842;
+      font-size: 14px;
+      margin-bottom: 16px;
+      letter-spacing: 2px;
+    }
+ 
+    .testi-card p {
+      font-size: 14px;
+      color: #aaa;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+ 
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+ 
+    .testi-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--purple);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+      overflow: hidden;
+      color: white;
+    }
+ 
+    .testi-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+ 
+    .testi-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+ 
+    .testi-role {
+      font-size: 12px;
+      color: var(--gray);
+    }
+
+    #contact-wrap {
+      background: linear-gradient(135deg, #0d0b1e 0%, #130f2e 50%, #0a0a0a 100%); /* cara mengatur persen dari warna background ai gpt*/
+      padding: 100px 60px;
+    }
+ 
+    .contact-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+ 
+    .contact-inner .section-title { 
+      margin-bottom: 16px; 
+    }
+    .contact-inner .section-sub { 
+      margin: 0 auto 48px; 
+    }
+ 
+    .email-form {
+      display: flex;
+      gap: 0;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+ 
+    .email-form input {
+      flex: 1;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-right: none;
+      border-radius: 10px 0 0 10px;
+      padding: 15px 20px;
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+ 
+    .email-form input:focus { 
+      border-color: var(--purple); 
+    }
+    .email-form input::placeholder { 
+      color: var(--gray); 
+    }
+ 
+    .email-form button {
+      background: var(--purple);
+      color: white;
+      border: none;
+      padding: 15px 28px;
+      border-radius: 0 10px 10px 0;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+ 
+    .email-form button:hover { 
+      background: var(--purple-dark); 
+    }
+
+    footer {
+      background: #060606;
+      border-top: 1px solid var(--border);
+      padding: 50px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+ 
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      color: var(--purple);
+      letter-spacing: 2px;
+    }
+ 
+    .footer-links {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+ 
+    .footer-links a {
+      font-size: 13px;
+      color: var(--gray);
+      transition: color 0.3s;
+    }
+ 
+    .footer-links a:hover { 
+      color: var(--white); 
+    }
+ 
+    .footer-copy {
+      font-size: 13px;
+      color: #555;
+    }
+
+    .truth{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .hight{
+    width: 100%;
+    height: 45vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .ad{
+    width: 75%;
+    height: 45vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .we{
+    width: 46%;
+    height: 45vh;
+    display: grid;
+    justify-content: center;
+    align-items: center;
+  }
+  .are{
+    width: 46%;
+    height: 45vh;
+    display: grid;
+    justify-content: space-evenly;
+  }
+  .kedalam{
+    width: 435px;
+    height: 13vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .los{
+    width: 435px;
+    height: 13vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .lose{
+    width: 435px;
+    height: 13vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .hugh{
+    width: 30%;
+    height: 12vh;
+    border: 1px solid grey;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 6px;
+  }
+  .again{
+    width: 30%;
+    height: 12vh;
+    border: 1px solid grey;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 6px;
+  }
+  .lak{
+    width: 30%;
+    height: 12vh;
+    border: 1px solid grey;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 6px;
+  }
+  .saw{
+    width: 30%;
+    height: 12vh;
+    border: 1px solid grey;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 6px;
+  }
+  .yaw{
+    width: 30%;
+    height: 12vh;
+    border: 1px solid grey;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 6px;
+  }
+  .gotcha{
+    width: 30%;
+    height: 12vh;
+    border: 1px solid grey;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 6px;
+  }
+  .contain{
+    width: 30%;
+    height: 12vh;
+    border: 1px solid grey;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 6px;
+  }
+  .lain{
+    width: 30%;
+    height: 12vh;
+    border: 1px solid grey;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 6px;
+  }
+  .yoka{
+    width: 30%;
+    height: 12vh;
+    border: 1px solid grey;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 6px;
+  }
+  .ahaha{
+    width: 130px;
+    height: 20vh;   
+  }
+    .wkwkwk{
+    width: 430px;
+    height: 20vh;
+  }
+    .experience-box {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 2px dashed #ddd;
+  }
+  .experience-box h2{
+    font-size: 70px;
+    color: #6c63ff;
+    font-weight: 700;
+    padding: 20px;
+    position: relative;
+  }
+  .experience-box h2::before{
+    content: "";
+    position: absolute;
+    top: -10px;       /*ini ai prompt cara agar border nya ke atas tapi text nya ga kegangu. chat gpt*/
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    margin-right: 20px;
+  }
+  .experience-box span{
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .jus{
+    width: 100%;
+    height: 13vh;
+  }
+  .lk{
+    width: 60%;
+    height: 13vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ka{
+    width: 30%;
+    height: 13vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .aka{
+    width: 67%;
+    height: 13vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+    @media (max-width: 667px) {
+      nav { 
+        padding: 18px 24px; 
+      }
+      .nav-links { 
+        display: none; 
+      }
+      .hamburger { 
+        display: block; 
+      }
+      #hero { 
+        padding: 100px 24px 60px; 
+      }
+      .hero-inner { 
+        flex-direction: column-reverse; 
+      }
+      .hero-image { 
+        width: 100%; 
+        height: 300px; 
+      }
+      .hero-stats { 
+        gap: 24px; 
+        flex-wrap: wrap; 
+      }
+      .wkwkwk { 
+        display: none; 
+      }
+      .are { 
+        display: none; 
+      }
+      .hugh{ 
+        margin-left: 152px;
+      }
+      .again{ 
+        display: none;
+      }
+      .lak{ 
+        margin-left: 30px;
+      }
+      .saw{ 
+        display: none;
+      }
+      .contain{ 
+        display: none;
+      }
+      .yaw{ 
+        margin-left: 152px;
+      }
+      .lain{ 
+        margin-left: 152px;
+      }
+      section { 
+        padding: 70px 24px; 
+      }
+      #about-wrap { 
+        padding: 70px 24px; 
+      }
+      #tech-wrap { 
+        padding: 50px 24px; 
+      }
+      #testi-wrap { 
+        padding: 70px 24px; 
+      }
+      #contact-wrap { 
+        padding: 70px 24px; 
+      }
+ 
+      .about-inner { 
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .about-img img { 
+        height: 300px; 
+      }
+ 
+      .portfolio-grid { 
+        grid-template-columns: 1fr 1fr; 
+      }
+ 
+      footer { 
+        flex-direction: column; 
+        text-align: center; 
+        padding: 40px 24px; 
+      }
+    }
+ 
+    @media (max-width: 600px) {
+      .hero-name { 
+        font-size: 38px; 
+        letter-spacing: -1px; 
+      }
+      .section-title { 
+        font-size: 30px; 
+      }
+      .portfolio-grid { 
+        grid-template-columns: 1fr; 
+      }
+      .email-form { 
+        flex-direction: column; 
+      }
+      .email-form input { 
+        border-right: 1px solid var(--border); 
+        border-radius: 10px; 
+      }
+      .email-form button { 
+        border-radius: 10px; 
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-logo">DARREN ~ LEO</div>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about-wrap">About</a></li>
+      <li><a href="#SERVICES">Service</a></li>
+      <li><a href="#services">Portofolio</a></li>
+      <li><a href="#Pages">Pages</a></li>
+      <li><a href="#testi-wrap">Blog</a></li>
+      <li><a href="#contact-wrap">Contact</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+  </nav>
+ 
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#hero"         onclick="toggleMenu()">Home</a>
+    <a href="#about-wrap"   onclick="toggleMenu()">About</a>
+    <a href="#SERVICES" onclick="toggleMenu()">SERVICE</a>
+    <a href="#Pages" onclick="toggleMenu()">Pages</a
+    <a href="#testi-wrap"     onclick="toggleMenu()">Blog</a>
+    <a href="#portfolio"    onclick="toggleMenu()">Portfolio</a>
+    <a href="#contact-wrap" onclick="toggleMenu()">Contact</a>
+  </div>
+
+  <div id="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h1 class="hero-name">
+          Darren<br><span>Leo.</span>
+        </h1>
+        <p class="hero-role">Senior WordPress Developer &amp; UI/UX Designer</p>
+        <div class="hero-buttons">
+          <button class="btn-primary">Hire Me</button>
+          <button class="btn-outline">Get CV</button>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="stat-number">67</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+          <div>
+            <div class="stat-number">80+</div>
+            <div class="stat-label">Projects Done</div>
+          </div>
+          <div>
+            <div class="stat-number">40+</div>
+            <div class="stat-label">Happy Clients</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image reveal zoom">
+        <img src="wmremove-transformed.png" alt="Darren Leo">
+      </div>
+    </div>
+  </div>
+
+  <div id="about-wrap">
+    <div class="about-inner">
+      <div class="about-img reveal from-left">
+        <img src="IMG_20260330_210750.jpg" alt="About">
+      </div>
+      <div class="about-text reveal from-right">
+        <h2 class="section-title">Let's Introduce<br>Myself.</h2>
+        <p>I'm a senior developer with over 10 years of experience building clean, modern websites and web applications. I care deeply about design, performance, and user experience.</p>
+        <p>From pixel-perfect UI to powerful WordPress backends — I turn ideas into products that actually work and look great doing it.</p>
+        <button class="btn-primary">Download CV</button>
+      </div>
+    </div>
+  </div>
+
+       <div id="SERVICES" class="truth reveal zoom">
+        <div class="hight">
+            <div class="ad">
+                <div class="we">
+                    <div class="kedalam">
+                        <div class="hugh">
+                            <h1 style="font-size: 16px;">UX DESIGN</h1>
+                        </div>
+                        <div class="again">
+                            <h1 style="font-size: 16px;">UX DESIGN</h1>                   
+                        </div>
+                        <div class="lak">
+                            <h1 style="font-size: 16px;">UX DESIGN</h1>
+                        </div>
+                    </div>
+                    <div class="los">
+                        <div class="saw">
+                            <h1 style="font-size: 16px;">UX DESIGN</h1>
+                        </div>
+                        <div class="yaw">
+                            <h1 style="font-size: 16px;">UX DESIGN</h1>
+                        </div>
+                        <div class="gotcha">
+                            <h1 style="font-size: 16px;">UX DESIGN</h1>
+                        </div>
+                    </div>
+                    <div class="lose">
+                        <div class="contain">
+                            <h1 style="font-size: 16px;">UX DESIGN</h1>
+                        </div>
+                        <div class="lain">
+                            <h1 style="font-size: 16px;">UX DESIGN</h1>
+                        </div>
+                        <div class="yoka">
+                            <h1 style="font-size: 16px;">UX DESIGN</h1>
+                        </div>
+                    </div>
+                </div>
+                <div class="are">
+                    <div class="ahaha">
+                        <div class="experience-box">
+                            <h2 style="margin-right: 20px;">10</h2>
+                            <span>
+                                years<br>
+                                experience<br>
+                                working
+                            </span>
+                        </div>
+                    </div>
+                    <div class="wkwkwk">
+                        <div class="jus">
+                            <div class="lk">
+                                <div class="ka">
+                                    <img style="width: 45px; rotate: 270deg;" src="telephone-handle-silhouette.png" alt="">
+                                </div>
+                                <div class="aka">
+                                    <div class="huhu">
+
+                                    </div>
+                                    <div class="haha">
+                                        <h3 style="color: #6c63ff;">CALL US NOW</h3> <!--ini mengunakan ai dengan prompt wARNA APAKAH INI? dan code nya apa?-->
+                                        <h2 style="font-size: 18px;">(+1)-800-555-6789</h2>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  <section id="services">
+    <div class="section-head">
+      <h2 class="section-title reveal">Services I Offer.</h2>
+      <p class="section-sub reveal">Is give may shall likeness made yielding spirit a itself togeth created after sea
+      is in beast beginning signs open god you're gathering ithe</p>
+    </div>
+    <div class="services-grid stagger">
+      <div class="service-card reveal">
+        <div style="margin-left: 120px;" class="service-icon">🖥️</div>
+        <h3 style="text-align: center;">WP Development</h3>
+        <p style="text-align: center;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis, optio!</p>
+      </div>
+      <div class="service-card reveal">
+        <div style="margin-left: 120px;" class="service-icon">🎨</div>
+        <h3 style="text-align: center;">UI / UX Design</h3>
+        <p style="text-align: center;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis, optio!</p>
+      </div>
+      <div class="service-card reveal">
+        <div style="margin-left: 120px;" class="service-icon">🚀</div>
+        <h3 style="text-align: center;">SEO Optimize</h3>
+        <p style="text-align: center;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis, optio!</p>
+      </div>
+      <div class="service-card reveal">
+        <div style="margin-left: 120px;" class="service-icon">✉️</div>
+        <h3 style="text-align: center;">Web Apps</h3>
+        <p style="text-align: center;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis, optio!</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="Pages">
+    <div class="section-head">
+      <span class="section-tag reveal">My Work</span>
+      <h2 class="section-title reveal">Recently Done Projects.</h2>
+    </div>
+    <div class="portfolio-filter reveal">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">Animated</button>
+      <button class="filter-btn">Portfolio</button>
+      <button class="filter-btn">Apps</button>
+    </div>
+    <div class="portfolio-grid stagger">
+      <div class="portfolio-card reveal">
+        <div class="portfolio-thumb">
+          <img src="image.png" alt="Password Generator">
+          <a href="3 NOVEMBER/index.html" class="portfolio-overlay"><div class="overlay-icon">→</div></a><!--cara agar ada tanda panah saat mau diklik dan berfungsi jika di klik-->
+        </div>
+        <div class="portfolio-info"><h4>Password Generator</h4><span>Animated · Portfolio</span></div>
+      </div>
+      <div class="portfolio-card tall reveal">
+        <div class="portfolio-thumb">
+          <img src="Cuplikan layar 2026-02-24 072529.png" alt="Function Suhu">
+          <a href="4 Agustus/index.html" class="portfolio-overlay"><div class="overlay-icon">→</div></a>
+        </div>
+        <div class="portfolio-info"><h4>Function Suhu</h4><span>Animated · Portfolio</span></div>
+      </div>
+      <div class="portfolio-card reveal">
+        <div class="portfolio-thumb">
+          <img src="Cuplikan layar 2026-02-24 072544.png" alt="Paint Clone">
+          <a href="4 November/index.html" class="portfolio-overlay"><div class="overlay-icon">→</div></a>
+        </div>
+        <div class="portfolio-info"><h4>Paint Clone</h4><span>Animated · Portfolio</span></div>
+      </div>
+      <div class="portfolio-card reveal">
+        <div class="portfolio-thumb">
+          <img src="Cuplikan layar 2026-02-24 073157.png" alt="Weight Conversion">
+          <a href="5 Agustus/index.html" class="portfolio-overlay"><div class="overlay-icon">→</div></a>
+        </div>
+        <div class="portfolio-info"><h4>Weight Conversion</h4><span>Apps</span></div>
+      </div>
+      <div class="portfolio-card reveal">
+        <div class="portfolio-thumb">
+          <img src="Cuplikan layar 2026-02-24 072612.png" alt="Most People Like Color">
+          <a href="7 Oktober/index.html" class="portfolio-overlay"><div class="overlay-icon">→</div></a>
+        </div>
+        <div class="portfolio-info"><h4>Most People Like Color</h4><span>Animated</span></div>
+      </div>
+      <div class="portfolio-card reveal">
+        <div class="portfolio-thumb">
+          <img src="Cuplikan layar 2026-02-24 072638.png" alt="Indonesia Raya Hospital">
+          <a href="8 September/index.html" class="portfolio-overlay"><div class="overlay-icon">→</div></a>
+        </div>
+        <div class="portfolio-info"><h4>Indonesia Raya Hospital</h4><span>Animated · Portfolio</span></div>
+      </div>
+      <div class="portfolio-card reveal">
+        <div class="portfolio-thumb">
+          <img src="Cuplikan layar 2026-02-24 073702.png" alt="Ticket Counter">
+          <a href="9 September/index.html" class="portfolio-overlay"><div class="overlay-icon">→</div></a>
+        </div>
+        <div class="portfolio-info"><h4>Ticket Counter</h4><span>Animated · Portfolio</span></div>
+      </div>
+      <div class="portfolio-card reveal">
+        <div class="portfolio-thumb">
+          <img src="Cuplikan layar 2026-02-24 073844.png" alt="TopUp Pulsa">
+          <a href="13 Oktober/index.html" class="portfolio-overlay"><div class="overlay-icon">→</div></a>
+        </div>
+        <div class="portfolio-info"><h4>TopUp Pulsa</h4><span>Animated · Portfolio</span></div>
+      </div>
+      <div class="portfolio-card tall reveal">
+        <div class="portfolio-thumb">
+          <img src="Cuplikan layar 2026-03-29 121615.png" alt="Modal Film Cover">
+          <a href="16 September/index.html" class="portfolio-overlay"><div class="overlay-icon">→</div></a>
+        </div>
+        <div class="portfolio-info"><h4>Modal Film Cover</h4><span>Animated · Portfolio</span></div>
+      </div>
+      <div class="portfolio-card reveal">
+        <div class="portfolio-thumb">
+          <img src="Cuplikan layar 2026-03-29 121836.png" alt="Tebak Berhadiah">
+          <a href="19 Agustus/index.html" class="portfolio-overlay"><div class="overlay-icon">→</div></a>
+        </div>
+        <div class="portfolio-info"><h4>Tebak Berhadiah</h4><span>Animated · Portfolio</span></div>
+      </div>
+      <div class="portfolio-card reveal">
+        <div class="portfolio-thumb">
+          <img src="Cuplikan layar 2026-03-29 122101.png" alt="Add Nama Siswa">
+          <a href="20 Januari/index.html" class="portfolio-overlay"><div class="overlay-icon">→</div></a>
+        </div>
+        <div class="portfolio-info"><h4>Add Nama Siswa</h4><span>Apps</span></div>
+      </div>
+      <div class="portfolio-card reveal">
+        <div class="portfolio-thumb">
+          <img src="Cuplikan layar 2026-03-29 122151.png" alt="Simple Quiz">
+          <a href="20 Oktober/index.html" class="portfolio-overlay"><div class="overlay-icon">→</div></a>
+        </div>
+        <div class="portfolio-info"><h4>Simple Quiz</h4><span>Animated · Portfolio</span></div>
+      </div>
+      <div class="portfolio-card reveal">
+        <div class="portfolio-thumb">
+          <img src="Cuplikan layar 2026-03-29 122233.png" alt="Spin Wheel">
+          <a href="materispinneryangbenar/spinner.html" class="portfolio-overlay"><div class="overlay-icon">→</div></a>
+        </div>
+        <div class="portfolio-info"><h4>Spin Wheel</h4><span>Animated</span></div>
+      </div>
+      <div class="portfolio-card reveal">
+        <div class="portfolio-thumb">
+          <img src="Cuplikan layar 2026-03-29 122324.png" alt="Calculator">
+          <a href="25 Agustus/index.html" class="portfolio-overlay"><div class="overlay-icon">→</div></a>
+        </div>
+        <div class="portfolio-info"><h4>Calculator</h4><span>Apps</span></div>
+      </div>
+      <div class="portfolio-card tall reveal">
+        <div class="portfolio-thumb">
+          <img src="Cuplikan layar 2026-03-29 123120.png" alt="Spotify Clone">
+          <a href="26 Agustus/index.html" class="portfolio-overlay"><div class="overlay-icon">→</div></a>
+        </div>
+        <div class="portfolio-info"><h4>Spotify Clone</h4><span>Animated · Portfolio</span></div>
+      </div>
+      <div class="portfolio-card reveal">
+        <div class="portfolio-thumb">
+          <img src="Cuplikan layar 2026-03-29 125433.png" alt="Slider">
+          <a href="hdj/index.html" class="portfolio-overlay"><div class="overlay-icon">→</div></a>
+        </div>
+        <div class="portfolio-info"><h4>Slider</h4><span>Animated</span></div>
+      </div>
+      <div class="portfolio-card reveal">
+        <div class="portfolio-thumb">
+          <img src="Cuplikan layar 2026-03-29 130355.png" alt="Webcam">
+          <a href="30 September/index.html" class="portfolio-overlay"><div class="overlay-icon">→</div></a>
+        </div>
+        <div class="portfolio-info"><h4>Webcam</h4><span>Apps</span></div>
+      </div>
+      <div class="portfolio-card reveal">
+        <div class="portfolio-thumb">
+          <img src="Cuplikan layar 2026-03-29 130715.png" alt="Object">
+          <a href="28 Juli/index.html" class="portfolio-overlay"><div class="overlay-icon">→</div></a>
+        </div>
+        <div class="portfolio-info"><h4>Object</h4><span>Animated · Portfolio</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="testi-wrap">
+    <div class="testi-inner">
+      <div class="section-head" style="text-align:center;">
+        <h2 class="section-title reveal">Clients Say About Me</h2>
+      </div>
+      <div class="testi-track">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sapiente tenetur, similique impedit cupiditate tempore nobis earum nostrum?</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><img src="Smiling Professional Man Working in Modern Office.jpg" alt=""></div>
+            <div><div class="testi-name">Davil Saden</div><div class="testi-role">CEO, Startup Inc.</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sapiente tenetur, similique impedit cupiditate tempore nobis earum nostrum?</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><img src="B2B Demand Generation Agency For Explosive Growth.jpg" alt=""></div>
+            <div><div class="testi-name">John Malen</div><div class="testi-role">Product Manager</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sapiente tenetur, similique impedit cupiditate tempore nobis earum nostrum?</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><img src="Akibat WFH, Banyak Pengusaha Negosiasi Ulang Sewa Kantor.jpg" alt=""></div>
+            <div><div class="testi-name">Elite Martin</div><div class="testi-role">Marketing Director</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sapiente tenetur, similique impedit cupiditate tempore nobis earum nostrum?</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><img src="Pin by m on Pins by you _ Professional profile pictures, Business man.jpg" alt=""></div>
+            <div><div class="testi-name">Dune Nolan</div><div class="testi-role">E-commerce Owner</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sapiente tenetur, similique impedit cupiditate tempore nobis earum nostrum?</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><img src="just incase u need it.jpg" alt=""></div>
+            <div><div class="testi-name">Selena Watson</div><div class="testi-role">Founder, Agency X</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sapiente tenetur, similique impedit cupiditate tempore nobis earum nostrum?</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><img src="download (2).jpg" alt=""></div>
+            <div><div class="testi-name">Noah Navel</div><div class="testi-role">CTO, TechCorp</div></div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sapiente tenetur, similique impedit cupiditate tempore nobis earum nostrum?</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><img src="Smiling Professional Man Working in Modern Office.jpg" alt=""></div>
+            <div><div class="testi-name">Davil Saden</div><div class="testi-role">CEO, Startup Inc.</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sapiente tenetur, similique impedit cupiditate tempore nobis earum nostrum?</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><img src="download (3).jpg" alt=""></div>
+            <div><div class="testi-name">John Malen</div><div class="testi-role">Product Manager</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sapiente tenetur, similique impedit cupiditate tempore nobis earum nostrum?</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><img src="download (4).jpg" alt=""></div>
+            <div><div class="testi-name">Elite Martin</div><div class="testi-role">Marketing Director</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sapiente tenetur, similique impedit cupiditate tempore nobis earum nostrum?</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><img src="flight reacts.jpg" alt=""></div>
+            <div><div class="testi-name">Dune Nolan</div><div class="testi-role">E-commerce Owner</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sapiente tenetur, similique impedit cupiditate tempore nobis earum nostrum?</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><img src="download (5).jpg" alt=""></div>
+            <div><div class="testi-name">Selena Watson</div><div class="testi-role">Founder, Agency X</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sapiente tenetur, similique impedit cupiditate tempore nobis earum nostrum?</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><img src="download (6).jpg" alt=""></div>
+            <div><div class="testi-name">Noah Navel</div><div class="testi-role">CTO, TechCorp</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="contact-wrap">
+    <div class="contact-inner">
+      <h2 class="section-title reveal">GET UPDATE FROM ANYWHERE</h2>
+      <p class="section-sub reveal">Bearing Void gathering light light his eavening unto dont afraid.</p>
+      <div class="email-form reveal zoom">
+        <input type="email" placeholder="Email address">
+        <button>Get Started</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="reveal">
+    <div class="footer-logo">DARREN ~ LEO</div>
+    <div class="footer-links">
+      <a href="#hero">Home</a>
+      <a href="#about-wrap">About</a>
+      <a href="#SERVICES">Service</a>
+      <a href="#services">Portofolio</a>
+      <a href="#Pages">Pages</a>
+      <a href="#testi-wrap">Blog</a>
+      <a href="#contact-wrap">Contact</a>
+    </div>
+    <p class="footer-copy">Copyright @2026 All rights reserved | This template is made with by Colorlib</p>
+  </footer>
+
+  <script>
+
+    function toggleMenu() { /* cara bikkin menu garis tiga di js ai gpt*/
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('open');
+    }
+ 
+    /* cara bikkin animasi scroll claude ai */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+ 
+    document.querySelectorAll('.reveal').forEach(el => {
+      observer.observe(el);
+    });
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+ 
+  </script>
+</body>
+</html>

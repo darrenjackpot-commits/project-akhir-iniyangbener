@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FotoBox</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+body{
+    background: #0f172a;
+    color: white;
+}
+.atas{
+    height: 8vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size: 22px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #7f1d1d, #dc2626);
+}
+.tengah{
+    display:flex;
+    height:92vh;
+}
+.kiri{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.camera-box{
+    width: 85%;
+    background: #1e293b;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.camera-box h3{
+    text-align:center;
+    margin-bottom:15px;
+    color:#f1f5f9;
+}
+.camera video{
+    width:100%;
+    border-radius:10px;
+    border:3px solid #dc2626;
+}
+.take{
+    margin-top:15px;
+    display:flex;
+    justify-content:center;
+}
+
+.take button{
+    padding:10px 25px;
+    background:#dc2626;
+    border:none;
+    border-radius:8px;
+    color:white;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.take button:hover{
+    background:#ef4444;
+    transform:scale(1.05);
+    cursor:pointer;
+}
+.kanan{
+    flex:1;
+    background:#020617;
+    padding:20px;
+    overflow-y:auto;
+}
+.photos{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px,1fr));
+    gap:15px;
+}
+.photos img{
+    width:100%;
+    border-radius:10px;
+    border:2px solid #334155;
+    transition:0.3s;
+}
+.photos img:hover{
+    transform:scale(1.05);
+    border-color:#dc2626;
+}
+@media(max-width:768px){
+    .tengah{
+        flex-direction:column;
+    }
+
+    .kanan{
+        height:40vh;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="atas">📸 FotoBox</div>
+
+<div class="tengah">
+
+    <div class="kiri">
+        <div class="camera-box">
+            <h3>Smile 😄</h3>
+
+            <div class="camera">
+                <video id="video" autoplay></video>
+            </div>
+
+            <div class="take">
+                <button id="snap">Take Photo</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="kanan">
+        <div class="photos" id="photos"></div>
+    </div>
+
+</div>
+
+<canvas id="canvas" style="display:none;"></canvas>
+
+<script>
+const video = document.getElementById('video');
+const snapButton = document.getElementById('snap');
+const canvas = document.getElementById('canvas');
+const photosDiv = document.getElementById('photos');
+const context = canvas.getContext('2d');
+
+navigator.mediaDevices.getUserMedia({ video: true })
+.then(stream => {
+    video.srcObject = stream;
+})
+.catch(() => {
+    alert('Tidak bisa akses kamera');
+});
+
+snapButton.addEventListener('click', () => {
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    context.drawImage(video, 0, 0);
+    const imgData = canvas.toDataURL('image/png');
+
+    const img = document.createElement('img');
+    img.src = imgData;
+
+    photosDiv.prepend(img);
+});
+</script>
+
+</body>
+</html>

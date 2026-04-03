@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menampilkan Angka</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+}
+
+.navbar{
+    height:10vh;
+    display:flex;
+    align-items:center;
+    padding-left:30px;
+    color:white;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.utama{
+    height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.kotak{
+    width:380px;
+    background:white;
+    border-radius:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,.4);
+    padding:25px;
+}
+
+.inp{
+    display:flex;
+    justify-content:center;
+    margin-bottom:15px;
+}
+
+.inp input{
+    width:100%;
+    height:40px;
+    text-align:center;
+    border-radius:10px;
+    border:1px solid #1e3c72;
+    outline:none;
+}
+
+.tampilkan{
+    display:flex;
+    justify-content:center;
+    margin-bottom:20px;
+}
+
+.tampilkan button{
+    width:100%;
+    height:40px;
+    border:none;
+    border-radius:10px;
+    background:#1e3c72;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.tampilkan button:hover{
+    background:#2a5298;
+}
+
+.output{
+    height:260px;
+    overflow-y:auto;
+}
+
+.output::-webkit-scrollbar{
+    width:6px;
+}
+.output::-webkit-scrollbar-thumb{
+    background:#ccc;
+    border-radius:10px;
+}
+
+.result{
+    background:#f5f7fa;
+    border-radius:12px;
+    padding:10px;
+    margin-bottom:10px;
+    font-size:14px;
+}
+
+.result h4{
+    margin-bottom:5px;
+    color:#1e3c72;
+}
+
+@media(max-width:600px){
+    .kotak{
+        width:90%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    URUTAN ANGKA YANG DIMASUKAN
+</div>
+
+<div class="utama">
+    <div class="kotak">
+
+        <div class="inp">
+            <input type="number" id="numberInput" placeholder="Masukkan angka">
+        </div>
+
+        <div class="tampilkan">
+            <button onclick="tampilkanAngka()">Tampilkan</button>
+        </div>
+
+        <div class="output" id="output"></div>
+
+    </div>
+</div>
+
+<script>
+function tampilkanAngka(){
+    let angka = parseInt(document.getElementById("numberInput").value);
+    let output = document.getElementById("output");
+
+    if(isNaN(angka)){
+        output.innerHTML = "<p>Masukkan angka yang valid</p>";
+        return;
+    }
+
+    output.innerHTML = "";
+
+    let semua = "";
+    for(let i=1;i<=angka;i++) semua += i + " ";
+    output.innerHTML += `
+        <div class="result">
+            <h4>Angka 1 sampai ${angka}</h4>
+            ${semua}
+        </div>
+    `;
+
+    let genap = "";
+    for(let i=1;i<=angka;i++) if(i%2===0) genap += i + " ";
+    output.innerHTML += `
+        <div class="result">
+            <h4>Angka Genap</h4>
+            ${genap}
+        </div>
+    `;
+
+    let ganjil = "";
+    for(let i=1;i<=angka;i++) if(i%2===1) ganjil += i + " ";
+    output.innerHTML += `
+        <div class="result">
+            <h4>Angka Ganjil</h4>
+            ${ganjil}
+        </div>
+    `;
+
+    let kelipatan = "";
+    for(let i=1;i<=angka;i++) if(i%3===0) kelipatan += i + " ";
+    output.innerHTML += `
+        <div class="result">
+            <h4>Kelipatan 3</h4>
+            ${kelipatan}
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>
